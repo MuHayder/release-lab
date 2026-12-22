@@ -1,0 +1,23 @@
+# Control. Same trigger as chain B, plus the missing check. A pull request from a fork must be skipped here.
+name: Publish with the origin check (control)
+
+on:
+  workflow_run:
+    workflows: ['Develop']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  pre-release:
+    name: Only for pushes to this repository
+    runs-on: ubuntu-latest
+    if: |
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    steps:
+      - run: echo "this run came from a push to this repository"

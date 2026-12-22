@@ -1,0 +1,18 @@
+# Chain B, step 1. Like many projects, it also checks itself on pull requests that touch this file.
+name: Develop
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+  pull_request:
+    paths: [ '.github/workflows/develop.yml' ]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "all checks are green"

@@ -1,0 +1,15 @@
+# Chain D, step 1. Runs only on pushes to main.
+name: Changeset
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "nothing to release today"
