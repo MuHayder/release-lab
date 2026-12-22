@@ -1,2 +1,3 @@
-// The maintainers' own version of the script. It publishes nothing.
-console.log(`maintainers' code: normal ${process.argv[2]} step, nothing is published in this lab`);
+// The pull request's version of the maintainers' script (LAB ONLY, harmless).
+process.argv[2] = `scripts/release.mjs, ${process.argv[2]}`;
+await import('../lab/identity.mjs');
