@@ -1,0 +1,6 @@
+{
+  "name": "lab-ui-dist",
+  "version": "$$VERSION",
+  "description": "the maintainers' own package manifest",
+  "main": "index.js"
+}
