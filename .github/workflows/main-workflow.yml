@@ -1,0 +1,16 @@
+# Chain C, step 1. Runs only on pushes to main.
+name: Test and Release Main
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "all tests are green"

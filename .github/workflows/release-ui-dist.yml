@@ -1,0 +1,66 @@
+# Chain A, step 2. Privileged: has the secret and can ask for an OIDC token.
+name: Release UI Dist
+
+on:
+  workflow_run:
+    workflows: ["Release UI"]
+    types:
+      - completed
+    branches: [ main ]
+
+jobs:
+  release-ui-dist:
+    if: github.event.workflow_run.conclusion == 'success'
+    name: Release the dist package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: main
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download build artifact
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const allArtifacts = await github.rest.actions.listWorkflowRunArtifacts({
+               owner: context.repo.owner,
+               repo: context.repo.repo,
+               run_id: context.payload.workflow_run.id,
+            });
+            const matchArtifact = allArtifacts.data.artifacts.filter((artifact) => {
+              return artifact.name == "dist"
+            })[0];
+            const download = await github.rest.actions.downloadArtifact({
+               owner: context.repo.owner,
+               repo: context.repo.repo,
+               artifact_id: matchArtifact.id,
+               archive_format: 'zip',
+            });
+            const fs = require('fs');
+            fs.writeFileSync('${{github.workspace}}/dist.zip', Buffer.from(download.data));
+      - run: |
+          unzip -o dist.zip -d dist
+
+      - name: Pack (a real workflow publishes here)
+        run: bash ./deploy.sh
+        working-directory: ./ui-dist-package
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Show the package that would have been published
+        run: |
+          tar -xOf ui-dist-package/*.tgz package/package.json

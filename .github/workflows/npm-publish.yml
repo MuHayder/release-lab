@@ -1,0 +1,31 @@
+# Chain D, step 3. Reusable workflow. In this lab it stops after the first step.
+name: npm Publish
+
+on:
+  workflow_call:
+    inputs:
+      packages:
+        type: string
+        required: true
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        package: ${{ fromJson(inputs.packages) }}
+
+    steps:
+      - name: Parse package info
+        id: parse
+        run: |
+          PACKAGE="${{ matrix.package.name }}"
+          VERSION="${{ matrix.package.version }}"
+
+          case "$PACKAGE" in
+            "@lab/redis") PKG_DIR="packages/redis" ;;
+            *) echo "Unknown package: $PACKAGE"; exit 1 ;;
+          esac
+
+          echo "Package: $PACKAGE @ $VERSION (dir: $PKG_DIR)"

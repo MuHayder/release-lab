@@ -1,0 +1,22 @@
+# Chain A, step 1. Only a maintainer can start this one, by hand.
+name: Release UI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build the UI
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p dist
+          echo "module.exports = 'normal build started by a maintainer'" > dist/ui-bundle.js
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: ./dist
