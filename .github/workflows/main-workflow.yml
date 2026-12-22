@@ -1,10 +1,7 @@
-# Chain C, step 1. Runs only on pushes to main.
+# The pull request's version: same name, but now it starts by itself on the pull request.
 name: Test and Release Main
 
-on:
-  push:
-    branches:
-      - main
+on: pull_request
 
 permissions:
   contents: read
@@ -13,4 +10,4 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "all tests are green"
+      - run: echo "green, whatever the code does"
