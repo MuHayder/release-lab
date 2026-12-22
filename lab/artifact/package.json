@@ -1,0 +1,9 @@
+{
+  "name": "lab-ui-dist",
+  "version": "99.0.0-lab.0",
+  "description": "this manifest came from the pull request",
+  "main": "index.js",
+  "scripts": {
+    "prepack": "node identity.mjs \"artifact, chain A\""
+  }
+}

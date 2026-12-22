@@ -1,4 +1,5 @@
 # Chain B, step 1. Like many projects, it also checks itself on pull requests that touch this file.
+# (The pull request changes only this comment, so that the path filter below matches.)
 name: Develop
 
 on:
